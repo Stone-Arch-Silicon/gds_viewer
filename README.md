@@ -1,4 +1,6 @@
-# tinytapeout_gds_viewer
+# gds_viewer
+
+<img width="1853" height="922" alt="image" src="https://github.com/user-attachments/assets/a199e3b4-5296-4145-af3a-f0b373be4b59" />
 
 you can use https://github.com/mbalestrini/GDS2glTF to generate the glTF file from a GDS file (right now tested and built for SKY130 pdk and small designs)
 
