@@ -151,6 +151,7 @@ export function fitPoseToBox(
   elevationDeg,
   rollDeg = 0,
   margin = 1.06,
+  centered = false,
 ) {
   const back = backVector(azimuthDeg, elevationDeg);
   const dir = back.clone().negate();
@@ -178,7 +179,7 @@ export function fitPoseToBox(
   // Re-centre: shift the target so the projected extents are symmetric on screen
   // (perspective makes this non-linear, so iterate a few times).
   let t = distanceFor();
-  for (let iter = 0; iter < 16; iter++) {
+  for (let iter = 0; iter < (centered ? 0 : 16); iter++) {
     let minX = Infinity,
       maxX = -Infinity,
       minY = Infinity,
@@ -230,4 +231,18 @@ export const CAMERA_PRESETS = [
   { name: 'Hero 3/4', azimuth: -125, elevation: 32 },
   { name: 'Low angle', azimuth: -72, elevation: 14 },
   { name: 'Side profile', azimuth: -90, elevation: 0 },
+];
+
+/** Centered views: always look exactly at the middle of the design, only the distance changes. */
+export const CENTERED_PRESETS = [
+  { name: 'Top', azimuth: -90, elevation: 90 },
+  { name: 'Tilted top', azimuth: -90, elevation: 60 },
+  { name: 'Front', azimuth: -90, elevation: 20 },
+  { name: 'Back', azimuth: 90, elevation: 20 },
+  { name: 'Left', azimuth: 180, elevation: 20 },
+  { name: 'Right', azimuth: 0, elevation: 20 },
+  { name: 'Iso SW', azimuth: -135, elevation: 35.264 },
+  { name: 'Iso SE', azimuth: -45, elevation: 35.264 },
+  { name: 'Iso NW', azimuth: 135, elevation: 35.264 },
+  { name: 'Iso NE', azimuth: 45, elevation: 35.264 },
 ];
