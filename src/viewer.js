@@ -548,7 +548,7 @@ function initGUI() {
   let guiViewSettings = gui.addFolder('View Settings');
   guiViewSettings.open();
 
-  // Camera, Filters / Shaders and Export folders
+  // Camera and Filters / Shaders folders (Export is added at the bottom)
   extras.initGui(gui);
 
   guiLayersFolder = gui.addFolder('Layers');
@@ -657,6 +657,9 @@ function initGUI() {
     .onChange(function (new_value) {
       experimental_separate_layers_target = new_value;
     });
+
+  // Export goes last, below Experimental
+  extras.initExportGui(gui);
 }
 
 function updateGuiAfterLoad() {
