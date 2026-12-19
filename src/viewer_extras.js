@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {
   CAMERA_PRESETS,
+  CENTERED_PRESETS,
   applyPose,
   fitPoseToBox,
   poseFromCamera,
@@ -239,7 +240,7 @@ export function createExtras(ctx) {
     ctx.rebuildControls(applyPose(camera, position, target, cam.roll, cam.azimuth));
   }
 
-  function fitTo(azimuth, elevation, roll) {
+  function fitTo(azimuth, elevation, roll, centered = false) {
     const bounds = ctx.getBounds();
     if (!bounds) return;
     const camera = ctx.getCamera();
@@ -250,6 +251,8 @@ export function createExtras(ctx) {
       azimuth,
       elevation,
       roll,
+      1.06,
+      centered,
     );
     ctx.rebuildControls(applyPose(camera, fit.position, fit.target, roll, azimuth));
   }
@@ -308,6 +311,18 @@ export function createExtras(ctx) {
       ],
       ['Zoom to fit', zoomToFit],
     ]);
+
+    const fCentered = folder.addFolder('Centered views');
+    fCentered.open();
+    for (let i = 0; i < CENTERED_PRESETS.length; i += 2) {
+      addButtonRow(
+        fCentered,
+        CENTERED_PRESETS.slice(i, i + 2).map((p) => [
+          p.name,
+          () => fitTo(p.azimuth, p.elevation, 0, true),
+        ]),
+      );
+    }
 
     const num = (parent, key, label, min, max, step, decimals, kind) => {
       const c = parent.add(cam, key, min, max).name(label);
@@ -625,11 +640,11 @@ export function createExtras(ctx) {
   function initGui(gui) {
     initCameraGui(gui);
     initFilterGui(gui);
-    initExportGui(gui);
   }
 
   return {
     initGui,
+    initExportGui,
     beginFrame,
     renderView,
     onSceneBuilt,
